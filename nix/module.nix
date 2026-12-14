@@ -64,7 +64,7 @@ in
       '';
     };
 
-    tray.autostart = mkOption {
+    tray.autoStart = mkOption {
       type = types.bool;
       default = true;
       description = "Start the tray (clearvideo-tray) in every graphical session through XDG autostart.";
@@ -113,7 +113,7 @@ in
       };
     };
 
-    environment.etc."xdg/autostart/clearvideo-tray.desktop" = mkIf cfg.tray.autostart {
+    environment.etc."xdg/autostart/clearvideo-tray.desktop" = mkIf cfg.tray.autoStart {
       source = "${cfg.package}/share/applications/clearvideo-tray.desktop";
     };
 
